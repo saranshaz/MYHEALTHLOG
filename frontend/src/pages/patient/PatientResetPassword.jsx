@@ -52,8 +52,9 @@ export default function PatientResetPassword() {
             return;
         }
 
-        if (formData.newPassword.length < 8) {
-            notify.warning("Password should be at least 8 characters long.");
+        const passwordRegex = /^(?=.*[a-zA-Z])(?=.*\d).{8,}$/;
+        if (!passwordRegex.test(formData.newPassword)) {
+            notify.warning("Password must be at least 8 characters long and contain both letters and numbers. 🔑");
             return;
         }
 
@@ -83,7 +84,7 @@ export default function PatientResetPassword() {
 
                     <div className="glass-card p-5">
                         <div className="text-center mb-4">
-                            <div className="bg-brand-subtle text-brand p-3 rounded-circle d-inline-block mb-3 fs-3">
+                            <div className="bg-brand-subtle text-brand p-3 rounded-circle d-inline-block mb-3 fs-3 shadow-sm">
                                 🔒
                             </div>
                             <h3 className="fw-bold">Reset Password</h3>
@@ -91,83 +92,80 @@ export default function PatientResetPassword() {
                         </div>
 
                         <form onSubmit={handleSubmit}>
-                            <div className="mb-4">
-                                <label className="form-label fw-semibold small">Current Password</label>
-                                <div className="position-relative d-flex align-items-center">
-                                    <input
-                                        required
-                                        type={showPasswords.current ? "text" : "password"}
-                                        name="currentPassword"
-                                        className="form-control"
-                                        style={{ paddingRight: '45px' }}
-                                        placeholder="••••••••"
-                                        value={formData.currentPassword}
-                                        onChange={handleChange}
-                                    />
-                                    <button
-                                        type="button"
-                                        className="btn btn-link position-absolute end-0 text-muted border-0 h-100 d-flex align-items-center px-3 text-decoration-none shadow-none"
-                                        onClick={() => toggleVisibility('current')}
-                                    >
-                                        {showPasswords.current ? <EyeOffIcon /> : <EyeIcon />}
-                                    </button>
-                                </div>
+                            <div className="form-floating mb-4 position-relative">
+                                <input
+                                    required
+                                    type={showPasswords.current ? "text" : "password"}
+                                    name="currentPassword"
+                                    id="currentPassword"
+                                    className="form-control"
+                                    placeholder="Current Password"
+                                    value={formData.currentPassword}
+                                    onChange={handleChange}
+                                />
+                                <label htmlFor="currentPassword">Current Password</label>
+                                <button
+                                    type="button"
+                                    className="btn btn-link position-absolute top-50 end-0 translate-middle-y text-muted border-0 h-100 d-flex align-items-center px-3 text-decoration-none shadow-none"
+                                    onClick={() => toggleVisibility('current')}
+                                    style={{ zIndex: 10 }}
+                                >
+                                    {showPasswords.current ? <EyeOffIcon /> : <EyeIcon />}
+                                </button>
                             </div>
 
-                            <hr className="my-4 opacity-75" />
+                            <hr className="my-4 opacity-50" />
 
-                            <div className="mb-3">
-                                <label className="form-label fw-semibold small">New Password</label>
-                                <div className="position-relative d-flex align-items-center">
-                                    <input
-                                        required
-                                        type={showPasswords.new ? "text" : "password"}
-                                        name="newPassword"
-                                        className="form-control"
-                                        style={{ paddingRight: '45px' }}
-                                        placeholder="••••••••"
-                                        value={formData.newPassword}
-                                        onChange={handleChange}
-                                    />
-                                    <button
-                                        type="button"
-                                        className="btn btn-link position-absolute end-0 text-muted border-0 h-100 d-flex align-items-center px-3 text-decoration-none shadow-none"
-                                        onClick={() => toggleVisibility('new')}
-                                    >
-                                        {showPasswords.new ? <EyeOffIcon /> : <EyeIcon />}
-                                    </button>
-                                </div>
-                                <div className="form-text extra-small">
-                                    Min. 8 characters with a mix of letters and numbers.
-                                </div>
+                            <div className="form-floating mb-3 position-relative">
+                                <input
+                                    required
+                                    type={showPasswords.new ? "text" : "password"}
+                                    name="newPassword"
+                                    id="newPassword"
+                                    className="form-control border-brand-subtle"
+                                    placeholder="New Password"
+                                    value={formData.newPassword}
+                                    onChange={handleChange}
+                                />
+                                <label htmlFor="newPassword">New Password</label>
+                                <button
+                                    type="button"
+                                    className="btn btn-link position-absolute top-50 end-0 translate-middle-y text-muted border-0 h-100 d-flex align-items-center px-3 text-decoration-none shadow-none"
+                                    onClick={() => toggleVisibility('new')}
+                                    style={{ zIndex: 10 }}
+                                >
+                                    {showPasswords.new ? <EyeOffIcon /> : <EyeIcon />}
+                                </button>
+                            </div>
+                            <div className="form-text extra-small mb-4 px-2 text-muted-50">
+                                <span className="text-brand">💡 Tip:</span> Min. 8 characters with a mix of letters and numbers.
                             </div>
 
-                            <div className="mb-4">
-                                <label className="form-label fw-semibold small">Confirm New Password</label>
-                                <div className="position-relative d-flex align-items-center">
-                                    <input
-                                        required
-                                        type={showPasswords.confirm ? "text" : "password"}
-                                        name="confirmPassword"
-                                        className="form-control"
-                                        style={{ paddingRight: '45px' }}
-                                        placeholder="••••••••"
-                                        value={formData.confirmPassword}
-                                        onChange={handleChange}
-                                    />
-                                    <button
-                                        type="button"
-                                        className="btn btn-link position-absolute end-0 text-muted border-0 h-100 d-flex align-items-center px-3 text-decoration-none shadow-none"
-                                        onClick={() => toggleVisibility('confirm')}
-                                    >
-                                        {showPasswords.confirm ? <EyeOffIcon /> : <EyeIcon />}
-                                    </button>
-                                </div>
+                            <div className="form-floating mb-4 position-relative">
+                                <input
+                                    required
+                                    type={showPasswords.confirm ? "text" : "password"}
+                                    name="confirmPassword"
+                                    id="confirmPassword"
+                                    className="form-control"
+                                    placeholder="Confirm New Password"
+                                    value={formData.confirmPassword}
+                                    onChange={handleChange}
+                                />
+                                <label htmlFor="confirmPassword">Confirm New Password</label>
+                                <button
+                                    type="button"
+                                    className="btn btn-link position-absolute top-50 end-0 translate-middle-y text-muted border-0 h-100 d-flex align-items-center px-3 text-decoration-none shadow-none"
+                                    onClick={() => toggleVisibility('confirm')}
+                                    style={{ zIndex: 10 }}
+                                >
+                                    {showPasswords.confirm ? <EyeOffIcon /> : <EyeIcon />}
+                                </button>
                             </div>
 
                             <button
                                 type="submit"
-                                className="btn btn-brand w-100 py-3 rounded-pill fw-bold shadow-sm mt-2"
+                                className="btn btn-brand w-100 py-3 rounded-pill fw-bold shadow-sm mt-3 hover-lift"
                                 disabled={isSubmitting}
                             >
                                 {isSubmitting ? 'Updating...' : 'Update Password'}
@@ -177,5 +175,6 @@ export default function PatientResetPassword() {
                 </div>
             </div>
         </div>
+
     );
 }
