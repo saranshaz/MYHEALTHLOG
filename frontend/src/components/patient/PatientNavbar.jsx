@@ -1,11 +1,21 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import BrandLogo from "../BrandLogo";
 import ThemeToggle from "../ThemeToggle";
 import { useNotification } from "../NotificationSystem";
+import NotificationTab from "../NotificationTab";
 
 export default function PatientNavbar() {
   const navigate = useNavigate();
   const { confirm } = useNotification();
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  // Close notifications on outside click
+  useEffect(() => {
+    const handleClick = () => setShowNotifications(false);
+    window.addEventListener("click", handleClick);
+    return () => window.removeEventListener("click", handleClick);
+  }, []);
 
   const links = [
     { label: "Home", path: "/patient/dashboard" },
@@ -25,7 +35,7 @@ export default function PatientNavbar() {
   };
 
   return (
-    <nav className="navbar px-4 py-2 shadow-sm d-flex align-items-center justify-content-between">
+    <nav className="navbar px-4 py-2 shadow-sm d-flex align-items-center justify-content-between position-relative">
 
       {/* LEFT LOGO */}
       <div className="d-flex align-items-center gap-2 cursor-pointer" onClick={() => navigate("/patient/dashboard")}>
@@ -50,6 +60,19 @@ export default function PatientNavbar() {
       {/* RIGHT ACTIONS */}
       <div className="d-flex align-items-center gap-3">
         <ThemeToggle />
+
+        {/* Notifications */}
+        <div className="notification-bell-container" onClick={(e) => {
+          e.stopPropagation();
+          setShowNotifications(!showNotifications);
+        }}>
+          <span className="fs-5">🔔</span>
+          <span className="notification-badge">2</span>
+
+          {showNotifications && (
+            <NotificationTab onClose={() => setShowNotifications(false)} />
+          )}
+        </div>
 
         {/* avatar */}
         <div

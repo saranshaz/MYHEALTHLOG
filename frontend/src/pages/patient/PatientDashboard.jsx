@@ -28,7 +28,7 @@ export default function PatientDashboard() {
     {
       title: "Share Records",
       desc: "Send access to doctors.",
-      path: "/patient/share",
+      path: "/patient/history",
       color: "bg-soft-orange",
       icon: "🔗"
     },
